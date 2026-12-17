@@ -1,0 +1,4 @@
+node_modules
+dist
+public/model/pet-embedder.onnx
+public/data
