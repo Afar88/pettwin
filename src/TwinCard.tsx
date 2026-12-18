@@ -24,8 +24,8 @@ export function TwinCard({
     const draw = async () => {
       // warm gradient background
       const grad = ctx.createLinearGradient(0, 0, W, H);
-      grad.addColorStop(0, '#fff7ed');
-      grad.addColorStop(1, '#ffedd5');
+      grad.addColorStop(0, '#2c1808');
+      grad.addColorStop(1, '#170c05');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
@@ -56,18 +56,18 @@ export function TwinCard({
         // photos may be placeholder URLs in demo data — still render text
       }
 
-      ctx.fillStyle = '#7c2d12';
+      ctx.fillStyle = '#fb923c';
       ctx.font = 'bold 44px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(`${Math.round(similarity * 100)}% twins!`, W / 2, 60);
 
       ctx.font = '28px system-ui, sans-serif';
-      ctx.fillStyle = '#9a3412';
+      ctx.fillStyle = '#d9ae85';
       ctx.fillText('your pet', 190, 425);
       ctx.fillText(`${rescue.name} · waiting ${rescue.daysWaiting} days`, 610, 425);
 
       ctx.font = 'bold 24px system-ui, sans-serif';
-      ctx.fillStyle = '#c2410c';
+      ctx.fillStyle = '#f97316';
       ctx.fillText('PetTwin — sponsor a shelter twin 🐾', W / 2, 465);
     };
 
