@@ -1,5 +1,11 @@
 # PetTwin — your pet has a twin waiting in a shelter
 
+![Landing — your pet has a twin waiting in a shelter](docs/screenshots/pettwin-landing.png)
+
+![The match — Meet Ollie, 96% twin, with the shareable twin card generated in-browser](docs/screenshots/pettwin-match.png)
+
+![Sponsorship tiers turn the emotional moment into recurring shelter funding](docs/screenshots/pettwin-sponsor.png)
+
 **PetFinder.my: AI Fur Good hackathon entry** — a fundraising system where machine learning is the product mechanism: upload a photo of your pet, and a vision model finds the rescue animal who looks most like them. Sponsor your pet's twin until they're adopted.
 
 - **Live demo:** https://pettwin-six.vercel.app
