@@ -8,7 +8,6 @@ export interface Rescue {
   state: string;
   photoUrl: string;
   daysWaiting: number;
-  embedding: number[];
   story?: string;
 }
 

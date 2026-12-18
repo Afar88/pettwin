@@ -5,10 +5,10 @@ import { TIERS } from './types';
 import type { Rescue, TwinMatch, SponsorTier } from './types';
 import { TwinCard } from './TwinCard';
 
-type Step = 'landing' | 'upload' | 'matching' | 'result';
+type Step = 'upload' | 'matching' | 'result';
 
 export default function App() {
-  const [step, setStep] = useState<Step>('landing');
+  const [step, setStep] = useState<Step>('upload');
   const [matches, setMatches] = useState<TwinMatch[]>([]);
   const [userPhotoUrl, setUserPhotoUrl] = useState<string>('');
   const [error, setError] = useState<string>('');
@@ -50,23 +50,10 @@ export default function App() {
   return (
     <div className="app">
       <header className="brand">
-        <span className="logo">🐾</span> PetTwin
+        <a href="/" style={{ color: 'inherit', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 8 }}>
+          <span className="logo">🐾</span> PetTwin
+        </a>
       </header>
-
-      {step === 'landing' && (
-        <section className="hero">
-          <h1>Your pet has a twin<br />waiting in a shelter.</h1>
-          <p className="sub">
-            Upload a photo of your pet. Our vision model finds the rescue animal
-            who looks most like them — and you can sponsor their care until they
-            find a home.
-          </p>
-          <button className="cta" onClick={() => { setStep('upload'); fileRef.current?.click(); }}>
-            Find my pet’s twin
-          </button>
-          <p className="fine">100% of sponsorships go to shelters · runs entirely in your browser</p>
-        </section>
-      )}
 
       <input
         ref={fileRef}

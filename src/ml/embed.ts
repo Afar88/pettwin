@@ -21,7 +21,38 @@ export async function embedImage(image: HTMLImageElement | ImageBitmap): Promise
   const inputName = session.inputNames[0];
   const output = await session.run({ [inputName]: tensor });
   const out = output[session.outputNames[0]].data as Float32Array;
-  return l2normalize(out);
+  // server-side PCA was fit on L2-normalized embeddings — match that here
+  const projected = await projectPca(l2normalize(out));
+  return l2normalize(projected);
+}
+
+// PCA projection matching the server-side compressed index:
+// z[c] = sum_d components[c][d] * (x[d] - mean[d])
+let pcaMean: Float32Array | null = null;
+let pcaComp: Float32Array | null = null;
+const PCA_IN = 1280;
+const PCA_OUT = 64;
+
+async function loadPca(): Promise<void> {
+  if (pcaMean && pcaComp) return;
+  const buf = await (await fetch('/data/pca.bin')).arrayBuffer();
+  const all = new Float32Array(buf);
+  pcaMean = all.slice(0, PCA_IN);
+  pcaComp = all.slice(PCA_IN, PCA_IN + PCA_OUT * PCA_IN);
+}
+
+async function projectPca(x: Float32Array): Promise<Float32Array> {
+  await loadPca();
+  const z = new Float32Array(PCA_OUT);
+  for (let c = 0; c < PCA_OUT; c++) {
+    const rowOff = c * PCA_IN;
+    let acc = 0;
+    for (let d = 0; d < PCA_IN; d++) {
+      acc += pcaComp![rowOff + d] * (x[d] - pcaMean![d]);
+    }
+    z[c] = acc;
+  }
+  return z;
 }
 
 const SIZE = 224;
@@ -56,7 +87,7 @@ function l2normalize(v: Float32Array): Float32Array {
   return out;
 }
 
-export function cosineSimilarity(a: Float32Array, b: number[]): number {
+export function cosineSimilarity(a: Float32Array, b: Float32Array): number {
   let dot = 0;
   for (let i = 0; i < a.length; i++) dot += a[i] * b[i];
   return dot; // both normalized → dot == cosine

@@ -1,13 +1,162 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PetTwin — your pet has a twin waiting in a shelter</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PetTwin — your pet has a twin waiting in a shelter</title>
+<meta name="description" content="Upload a photo of your pet. Our vision model finds the rescue animal who looks most like them — and you can sponsor their care.">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #fffbf5;
+    color: #431407;
+  }
+  .topbar {
+    max-width: 1060px; margin: 0 auto; padding: 20px 22px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { font-size: 21px; font-weight: 800; color: #c2410c; }
+  .topbar .cta-small {
+    background: #ea580c; color: #fff; text-decoration: none; border-radius: 999px;
+    font-size: 14.5px; font-weight: 700; padding: 9px 20px;
+  }
+  .hero {
+    text-align: center; padding: 84px 20px 90px;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #ffedd5 0%, transparent 70%);
+  }
+  .hero .paw { font-size: 54px; display: block; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(34px, 6.5vw, 58px); line-height: 1.1; letter-spacing: -0.02em; }
+  .hero h1 em { color: #ea580c; font-style: normal; }
+  .sub { margin: 22px auto 34px; max-width: 540px; color: #7c2d12; font-size: 18px; line-height: 1.55; }
+  .cta {
+    display: inline-block; background: #ea580c; color: #fff; text-decoration: none; border-radius: 999px;
+    font-size: 19px; font-weight: 700; padding: 16px 42px;
+    box-shadow: 0 8px 24px rgba(234, 88, 12, 0.35);
+    transition: transform 0.15s;
+  }
+  .cta:hover { transform: translateY(-2px); }
+  .fine { margin-top: 18px; font-size: 13px; color: #a8a29e; }
+  section.block { max-width: 980px; margin: 0 auto; padding: 64px 22px; }
+  h2 { font-size: clamp(26px, 4.5vw, 36px); text-align: center; letter-spacing: -0.01em; margin-bottom: 40px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .step {
+    background: #fff; border: 1.5px solid #fed7aa; border-radius: 18px; padding: 26px 22px;
+  }
+  .step .n {
+    width: 34px; height: 34px; border-radius: 50%; background: #ea580c; color: #fff;
+    display: grid; place-items: center; font-weight: 800; margin-bottom: 14px;
+  }
+  .step h3 { font-size: 17.5px; margin-bottom: 8px; }
+  .step p { color: #78716c; font-size: 14.5px; line-height: 1.55; }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .card {
+    background: #fff7ed; border-radius: 18px; padding: 28px 24px; border: 1.5px solid #ffedd5;
+  }
+  .card h3 { font-size: 17.5px; margin-bottom: 10px; color: #c2410c; }
+  .card p { color: #57534e; font-size: 14.5px; line-height: 1.6; }
+  .card .big { font-size: 30px; font-weight: 800; color: #ea580c; display: block; margin-bottom: 8px; }
+  .final {
+    text-align: center; padding: 80px 20px 100px;
+    background: radial-gradient(ellipse 80% 70% at 50% 100%, #ffedd5 0%, transparent 75%);
+  }
+  .final h2 { margin-bottom: 14px; }
+  .final .sub { margin-bottom: 30px; }
+  .foot { text-align: center; color: #a8a29e; font-size: 13.5px; padding: 30px 16px 40px; }
+  .foot a { color: #c2410c; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand">🐾 PetTwin</span>
+  <a class="cta-small" href="/app.html">Find a twin</a>
+</header>
+
+<section class="hero">
+  <span class="paw">🐶</span>
+  <h1>Your pet has a twin<br>waiting in a <em>shelter</em>.</h1>
+  <p class="sub">
+    Upload a photo of your pet. A vision model finds the rescue animal who looks
+    most like them — and you can sponsor that twin's care until they find a home.
+  </p>
+  <a class="cta" href="/app.html">Find my pet's twin</a>
+  <p class="fine">free to try · no account · runs entirely in your browser</p>
+</section>
+
+<section class="block">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">1</div>
+      <h3>Upload a photo of your pet</h3>
+      <p>Any clear shot. The photo never leaves your device — the AI runs entirely in your browser.</p>
+    </div>
+    <div class="step">
+      <div class="n">2</div>
+      <h3>Meet their twin</h3>
+      <p>We match against thousands of real rescue animals in shelters — the one who looks most like yours.</p>
+    </div>
+    <div class="step">
+      <div class="n">3</div>
+      <h3>Sponsor their care</h3>
+      <p>Fill a bowl, cover a vet check, or become their monthly angel. 100% goes to the shelter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Why shelters need this</h2>
+  <div class="split">
+    <div class="card">
+      <span class="big">the problem</span>
+      <h3>Rescue funding is invisible</h3>
+      <p>Thousands of animals wait months for homes while shelters struggle to fund food and vet care. Donation pages are abstract — people scroll past statistics.</p>
+    </div>
+    <div class="card">
+      <span class="big">the hook</span>
+      <h3>But everyone loves their own pet</h3>
+      <p>When you see an animal who looks just like yours — waiting 214 days for a home — it's not a statistic anymore. The twin bond is what opens wallets.</p>
+    </div>
+    <div class="card">
+      <span class="big">the twist</span>
+      <h3>The AI is the product</h3>
+      <p>This isn't a donation page with AI bolted on. The lookalike match IS the mechanism — computer vision creates the emotional moment that funding follows.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Built to cost a shelter almost nothing</h2>
+  <div class="split">
+    <div class="card">
+      <span class="big">$0</span>
+      <h3>Server inference cost</h3>
+      <p>The vision model runs in the visitor's browser with ONNX Runtime Web. No GPU servers, no per-call API bills — the cost doesn't scale with usage.</p>
+    </div>
+    <div class="card">
+      <span class="big">~1 MB</span>
+      <h3>The whole rescue index</h3>
+      <p>Embeddings for thousands of rescue animals are compressed with PCA into a tiny binary index — matched client-side in milliseconds.</p>
+    </div>
+    <div class="card">
+      <span class="big">static</span>
+      <h3>Deployable anywhere free</h3>
+      <p>No backend needed for core matching. A shelter can host this on free static hosting and spend donations on animals, not infrastructure.</p>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <h2>Someone who looks like your pet<br>is waiting tonight.</h2>
+  <p class="sub">Thirty seconds. One photo. One twin.</p>
+  <a class="cta" href="/app.html">Find my pet's twin</a>
+</section>
+
+<footer class="foot">
+  <p>PetTwin — built for the <a href="https://www.kaggle.com/competitions/petfinder-ai-for-good">PetFinder.my AI Fur Good</a> hackathon · demo data from the PetFinder adoption dataset</p>
+</footer>
+
+</body>
 </html>
